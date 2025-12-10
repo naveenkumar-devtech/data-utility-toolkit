@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+    <h2 class="mb-1">Developer Utility Toolkit</h2>
+    <span class="badge rounded-pill text-bg-light">
+        Built by Naveen Kumar · Python & Flask
+    </span>
+</div>
+
+<p class="mb-3 text-muted">
+    A small, focused collection of tools I use to experiment with data handling,
+    backend logic, and text processing. Everything runs on lightweight Flask views,
+    with HTML templates for clean and minimal interfaces.
+</p>
+
+<!-- Hero row -->
+<div class="row g-3 align-items-stretch mb-4">
+    <div class="col-lg-7">
+        <div class="border rounded-3 p-3 p-md-4 h-100 bg-light-subtle">
+            <h4 class="fw-semibold mb-2">Ship small, useful tools quickly ⚙️</h4>
+            <p class="mb-3" style="font-size: 0.95rem;">
+                Instead of one big monolithic project, this toolkit collects
+                small, focused utilities: a CSV data profiler, a minimal contact manager,
+                and a text keyword analyzer. Each tool is built to practice clean backend logic,
+                input validation, and simple data workflows.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge rounded-pill text-bg-primary">Python · Flask</span>
+                <span class="badge rounded-pill text-bg-secondary">CSV & text utilities</span>
+                <span class="badge rounded-pill text-bg-info text-dark">Experimentation sandbox</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('csv_cleaner') }}" class="btn btn-primary btn-sm">
+                    Start with CSV Profiler
+                </a>
+                <a href="{{ url_for('keywords') }}" class="btn btn-outline-secondary btn-sm">
+                    Try Keyword Analyzer
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="border rounded-3 p-3 p-md-4 h-100">
+            <h6 class="fw-semibold mb-2 text-uppercase" style="letter-spacing: 0.12em; font-size: 0.78rem;">
+                Toolkit overview
+            </h6>
+            <ul class="mb-3" style="font-size: 0.9rem;">
+                <li class="mb-1">
+                    Built with <strong>Flask routes + Jinja templates</strong> for each tool.
+                </li>
+                <li class="mb-1">
+                    Focus on <strong>small, composable backend functions</strong>.
+                </li>
+                <li class="mb-1">
+                    Designed to be <strong>easy to extend</strong> with more tools later.
+                </li>
+            </ul>
+            <p class="mb-2 text-muted" style="font-size: 0.82rem;">
+                This project doubles as a personal playground for improving
+                Python, web development, and basic data workflows.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Tool grid -->
+<h5 class="mb-3">Available tools</h5>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="border rounded-3 p-3 h-100 bg-light-subtle">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <h6 class="fw-semibold mb-0">CSV Data Profiler</h6>
+                <span style="font-size: 1.1rem;">📊</span>
+            </div>
+            <p class="mb-2" style="font-size: 0.86rem;">
+                Upload a CSV file and get a quick overview: cleaned row counts, missing values,
+                basic statistics for numeric columns, and a tiny baseline ML run.
+            </p>
+            <ul class="mb-2" style="font-size: 0.8rem;">
+                <li>Removes fully empty rows</li>
+                <li>Per-column completeness & stats</li>
+                <li>Trains a simple scikit-learn model</li>
+            </ul>
+            <a href="{{ url_for('csv_cleaner') }}" class="btn btn-sm btn-primary">
+                Open CSV Profiler
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="border rounded-3 p-3 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <h6 class="fw-semibold mb-0">Contact Manager</h6>
+                <span style="font-size: 1.1rem;">📇</span>
+            </div>
+            <p class="mb-2" style="font-size: 0.86rem;">
+                A minimal contact list with just the essentials: name, phone, created time,
+                plus basic search and delete actions.
+            </p>
+            <ul class="mb-2" style="font-size: 0.8rem;">
+                <li>CSV-like storage for easy export</li>
+                <li>Search by name or phone</li>
+                <li>Simple Flask form handling</li>
+            </ul>
+            <a href="{{ url_for('contacts') }}" class="btn btn-sm btn-success">
+                Open Contact Manager
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="border rounded-3 p-3 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <h6 class="fw-semibold mb-0">Keyword Analyzer</h6>
+                <span style="font-size: 1.1rem;">📝</span>
+            </div>
+            <p class="mb-2" style="font-size: 0.86rem;">
+                Paste any text to see word frequencies, highlight key terms, and
+                generate a basic extractive summary using simple scoring.
+            </p>
+            <ul class="mb-2" style="font-size: 0.8rem;">
+                <li>Word counts & unique tokens</li>
+                <li>Optional stopword filtering</li>
+                <li>Highlighted text & top sentences</li>
+            </ul>
+            <a href="{{ url_for('keywords') }}" class="btn btn-sm btn-info text-white">
+                Open Keyword Tool
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- How it’s useful section -->
+<h5 class="mb-2">How this toolkit is used</h5>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="border rounded-3 p-3 h-100">
+            <h6 class="fw-semibold mb-1">1. Practice backend flows</h6>
+            <p class="mb-0" style="font-size: 0.85rem;">
+                Each tool is a small Flask flow: request → validation → processing →
+                template rendering. Good for learning realistic control flow.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded-3 p-3 h-100">
+            <h6 class="fw-semibold mb-1">2. Experiment with data</h6>
+            <p class="mb-0" style="font-size: 0.85rem;">
+                CSV Profiler and Keyword Analyzer are quick ways to see patterns in tabular
+                and text data without opening heavy tools.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="border rounded-3 p-3 h-100">
+            <h6 class="fw-semibold mb-1">3. Extend with new tools</h6>
+            <p class="mb-0" style="font-size: 0.85rem;">
+                The layout and routing are intentionally simple so new utilities can be added
+                quickly as separate endpoints.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

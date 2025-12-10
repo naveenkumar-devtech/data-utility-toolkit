@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+    <h2>Text Keyword Analyzer & Summarizer</h2>
+</div>
+
+<p class="mb-3 text-muted">
+    Paste any block of text below. This tool computes basic word statistics, identifies
+    frequently used terms, highlights them inside the text, and generates a simple
+    extractive summary based on sentence importance.
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <form method="post">
+            <div class="mb-3">
+                <label for="text" class="form-label">Input text</label>
+                <textarea class="form-control" id="text" name="text" rows="7" required>{{ original_text }}</textarea>
+                <div class="form-text">
+                    Paste a paragraph, article, notes, or any free-form text. Longer inputs generally
+                    produce more meaningful statistics and summaries.
+                </div>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" value="on" id="ignore_common" name="ignore_common" {% if
+                    stats and stats.ignore_common %}checked{% endif %}>
+                <label class="form-check-label" for="ignore_common">
+                    Ignore common stopwords (the, is, and, of, ...)
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Analyze text</button>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="border rounded-3 p-3 bg-light-subtle h-100">
+            <h6 class="fw-semibold mb-2">What this tool does</h6>
+            <ul class="mb-2" style="font-size: 0.85rem;">
+                <li>Counts total words and unique terms</li>
+                <li>Optionally removes common stopwords</li>
+                <li>Shows most frequent words with counts</li>
+                <li>Highlights important words inline</li>
+                <li>Builds a basic extractive summary from key sentences</li>
+            </ul>
+            <p class="mb-0 text-muted" style="font-size: 0.8rem;">
+                Implemented with core Python and simple text-processing logic,
+                intended as a lightweight utility and learning project, not a full NLP engine.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% if stats %}
+<h5 class="mt-3">Text Statistics</h5>
+<ul>
+    <li>Total words in text: <strong>{{ stats.total_words }}</strong></li>
+    <li>Words analyzed: <strong>{{ stats.analyzed_words }}</strong></li>
+    <li>Unique words: <strong>{{ stats.unique_words }}</strong></li>
+</ul>
+{% endif %}
+
+{% if result is not none %}
+<h5 class="mt-3">Most Frequent Words</h5>
+
+{% if result %}
+<div class="table-responsive mb-3">
+    <table class="table table-sm table-bordered align-middle" style="max-width: 420px;">
+        <thead class="table-light">
+            <tr>
+                <th>Word</th>
+                <th>Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for word, count in result %}
+            <tr>
+                <td><strong>{{ word }}</strong></td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">No valid words found in the given text.</p>
+{% endif %}
+{% endif %}
+
+{% if highlighted_html %}
+<h5 class="mt-3">Highlighted Text</h5>
+<div class="border rounded p-3 bg-light" style="white-space: pre-wrap;">
+    {{ highlighted_html|safe }}
+</div>
+{% endif %}
+
+{% if summary_sentences %}
+<h5 class="mt-3">Extractive Summary (Top Sentences)</h5>
+<p class="text-muted" style="font-size: 0.85rem;">
+    The sentences below are selected as the most informative based on simple scoring logic
+    using term importance (TF-IDF–style weighting).
+</p>
+<ul>
+    {% for s in summary_sentences %}
+    <li>{{ s }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+    <h2>Simple Contact Manager</h2>
+    {% if contacts %}
+    <span class="badge rounded-pill text-bg-light">
+        {{ contacts|length }} contact{{ 's' if contacts|length != 1 else '' }}
+    </span>
+    {% endif %}
+</div>
+
+<p class="mb-3 text-muted">
+    Add lightweight contact entries with name and phone number, quickly search by keyword,
+    and delete outdated records. Data is stored in a simple CSV-style format for easy export.
+</p>
+
+<!-- Search + add are in separate cards so it feels more structured -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="border rounded-3 p-3 h-100">
+            <h6 class="fw-semibold mb-2">Search contacts</h6>
+            <p class="mb-2 text-muted" style="font-size: 0.87rem;">
+                Filter by name or phone number. Leave blank and click <em>Search</em> to show all contacts.
+            </p>
+            <form method="get">
+                <div class="row g-2 align-items-end">
+                    <div class="col-12">
+                        <label for="q" class="form-label mb-1">Search term</label>
+                        <input type="text" class="form-control" id="q" name="q" placeholder="e.g. 'Amit' or '9876'"
+                            value="{{ query }}">
+                    </div>
+                    <div class="col-6 mt-2">
+                        <button type="submit" class="btn btn-outline-primary w-100">Search</button>
+                    </div>
+                    <div class="col-6 mt-2">
+                        <a href="{{ url_for('contacts') }}" class="btn btn-link w-100">Clear filter</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="border rounded-3 p-3 h-100 bg-light-subtle">
+            <h6 class="fw-semibold mb-2">Add new contact</h6>
+            <p class="mb-2 text-muted" style="font-size: 0.87rem;">
+                Minimal fields on purpose: name and phone. You can re-use this CSV as an import
+                into other systems later.
+            </p>
+            <form method="post">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="name" class="form-label mb-1">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter full name"
+                            required>
+                    </div>
+                    <div class="col-12">
+                        <label for="phone" class="form-label mb-1">Phone</label>
+                        <input type="text" class="form-control" id="phone" name="phone"
+                            placeholder="10-digit phone or mobile number" required>
+                    </div>
+                    <div class="col-12 d-grid">
+                        <button type="submit" class="btn btn-success">Save contact</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-2">Saved Contacts</h5>
+{% if contacts %}
+<p class="text-muted" style="font-size: 0.85rem;">
+    Sorted in the order they were added. Use the search box above to quickly locate an entry.
+</p>
+<div class="table-responsive">
+    <table class="table table-sm table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th style="width: 35%;">Name</th>
+                <th style="width: 25%;">Phone</th>
+                <th style="width: 30%;">Added on</th>
+                <th style="width: 10%;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in contacts %}
+            <tr>
+                <td>{{ c.name }}</td>
+                <td>{{ c.phone }}</td>
+                <td>{{ c.created_at }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('delete_contact', contact_id=c.id) }}"
+                        onsubmit="return confirm('Delete this contact?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">No contacts found yet. Add your first contact using the form above.</p>
+{% endif %}
+
+{% endblock %}

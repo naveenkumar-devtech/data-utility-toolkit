@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Simple Tools – Naveen Kumar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description"
+        content="A collection of lightweight web tools built with Python and Flask by Naveen Kumar.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+        body {
+            background: radial-gradient(circle at top, #e5edff 0, #f5f7fb 45%, #f9fafb 100%);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .app-shell {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .card-like {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px 26px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .brand-title {
+            font-weight: 650;
+            letter-spacing: 0.05em;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+        }
+
+        .brand-sub {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #9ca3af;
+        }
+
+        .nav-link-custom {
+            color: #e5e7eb;
+            margin-right: 12px;
+            text-decoration: none;
+            font-size: 0.92rem;
+            position: relative;
+        }
+
+        .nav-link-custom:hover {
+            color: #ffffff;
+        }
+
+        .nav-link-custom::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #38bdf8, #6366f1);
+            transition: width 0.2s ease-out;
+        }
+
+        .nav-link-custom:hover::after {
+            width: 100%;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+        }
+
+        .page-heading h2 {
+            margin-bottom: 0;
+        }
+
+        footer {
+            font-size: 0.8rem;
+            color: #6b7280;
+            padding: 1.5rem 0 1rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container app-shell">
+            <a class="navbar-brand d-flex flex-column" href="{{ url_for('index') }}">
+                <span class="brand-title">Simple Tools</span>
+                <span class="brand-sub">Everyday developer utilities</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSimpleTools"
+                aria-controls="navbarSimpleTools" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarSimpleTools">
+                <div class="navbar-nav">
+                    <a class="nav-link-custom nav-link" href="{{ url_for('csv_cleaner') }}">CSV Profiler</a>
+                    <a class="nav-link-custom nav-link" href="{{ url_for('contacts') }}">Contact Manager</a>
+                    <a class="nav-link-custom nav-link" href="{{ url_for('keywords') }}">Keyword Highlighter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container app-shell">
+        <div class="card-like mb-4">
+            {% block content %}{% endblock %}
+        </div>
+        <footer>
+            Built with Python · Flask · Bootstrap &nbsp;|&nbsp; Naveen Kumar
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
